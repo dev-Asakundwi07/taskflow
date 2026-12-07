@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow Task Manager</title>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-container">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-check-double"></i>
+                </div>
+                <div>
+                    <h1 class="brand-title">TaskFlow</h1>
+                    <p class="brand-subtitle">Portfolio Project</p>
+                </div>
+            </div>
+
+            <!-- Theme Toggle -->
+            <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle theme">
+                <i id="themeIcon" class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="main-container">
+
+        <!-- Left Column: Creation Form & Stats -->
+        <section class="left-column">
+
+            <!-- Add Task Form -->
+            <div class="card" style="margin-bottom: 24px;">
+                <h2 class="card-title"><i class="fa-solid fa-circle-plus"></i>Create Task</h2>
+
+                <form id="taskForm">
+                    <div class="form-group">
+                        <label for="taskTitle">Task Title *</label>
+                        <input type="text" id="taskTitle" class="form-control" placeholder="What needs to be done?" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskDesc">Description</label>
+                        <textarea id="taskDesc" rows="2" class="form-control" placeholder="Add extra details..."></textarea>
+                    </div>
+
+                    <div class="grid-2 form-group">
+                        <div>
+                            <label for="taskCategory">Category</label>
+                            <select id="taskCategory" class="form-control">
+                                <option value="Personal">Personal</option>
+                                <option value="Work">Work</option>
+                                <option value="Coding">Coding</option>
+                                <option value="Shopping">Shopping</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="taskPriority">Priority</label>
+                            <select id="taskPriority" class="form-control">
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskDueDate">Due Date</label>
+                        <input type="date" id="taskDueDate" class="form-control">
+                    </div>
+
+                    <button type="submit" class="btn-primary"><i class="fa-solid fa-plus"></i>Add Task</button>
+                </form>
+            </div>
+
+            <!-- Dashboard Stats Summary -->
+            <div class="card">
+                <h3 class="card-title" style="font-size: 0.875rem; text-transform: uppercase; color: var(--text-muted);">Overview</h3>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <span id="statTotal" class="stat-number">0</span>
+                        <span class="stat-label">Total</span>
+                    </div>
+
+                    <div class="stat-box active">
+                        <span id="statActive" class="stat-number" style="color: var(--primary-color);">0</span>
+                        <span class="stat-label">Active</span>
+                    </div>
+
+                    <div class="stat-box completed">
+                        <span id="statCompleted" class="stat-number" style="color: var(--success-color);">0</span>
+                        <span class="stat-label">Done</span>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Right Column: Filters and Task Items -->
+        <section class="right-column">
+
+            <!-- Controls (Search & Filter) -->
+            <div class="card controls-card">
+                <div class="search-wrapper">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="searchInput" class="form-control search-input" placeholder="Search tasks by title or description...">
+                </div>
+
+                <div class="filter-wrapper">
+                    <div class="tabs">
+                        <button data-filter="all" class="tab-btn active">All</button>
+                        <button data-filter="active" class="tab-btn">Active</button>
+                        <button data-filter="completed" class="tab-btn">Completed</button>
+                    </div>
+
+                    <div class="category-select-wrapper">
+                        <span class="select-label">Category:</span>
+                        <select id="categoryFilter" class="form-control" style="width: auto; padding: 6px 12px;">
+                            <option value="all">All Categories</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Work">Work</option>
+                            <option value="Coding">Coding</option>
+                            <option value="Shopping">Shopping</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task List -->
+            <div id="taskList" class="task-list"></div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state hidden">
+                <i class="fa-regular fa-clipboard empty-icon"></i>
+                <h4 class="empty-title">No tasks found!</h4>
+                <p class="empty-desc">Try adding a task or modifying your active filters.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
