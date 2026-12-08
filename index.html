@@ -43,7 +43,7 @@
 
             <!-- Add Task Form -->
             <div class="card" style="margin-bottom: 24px;">
-                <h2 class="card-title"><i class="fa-solid fa-circle-plus"></i>Create Task</h2>
+                <h2 class="card-title"><i id="formIcon" class="fa-solid fa-circle-plus"></i><span id="formTitle">Create Task</span></h2>
 
                 <form id="taskForm">
                     <div class="form-group">
@@ -82,7 +82,10 @@
                         <input type="date" id="taskDueDate" class="form-control">
                     </div>
 
-                    <button type="submit" class="btn-primary"><i class="fa-solid fa-plus"></i>Add Task</button>
+                    <div class="form-actions">
+                        <button type="submit" id="submitBtn" class="btn-primary"><i class="fa-solid fa-plus"></i>Add Task</button>
+                        <button type="button" id="cancelEditBtn" class="btn-secondary hidden">Cancel</button>
+                    </div>
                 </form>
             </div>
 

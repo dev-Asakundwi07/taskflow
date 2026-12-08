@@ -8,6 +8,7 @@ let tasks = loadTasks();
 let currentFilter = 'all';
 let currentCategory = 'all';
 let searchQuery = '';
+let editingId = null; // id of the task being edited, or null when adding a new task
 
 // Selectors
 const taskForm = document.getElementById('taskForm');
@@ -16,6 +17,10 @@ const taskDescInput = document.getElementById('taskDesc');
 const taskCategoryInput = document.getElementById('taskCategory');
 const taskPriorityInput = document.getElementById('taskPriority');
 const taskDueDateInput = document.getElementById('taskDueDate');
+const formTitle = document.getElementById('formTitle');
+const formIcon = document.getElementById('formIcon');
+const submitBtn = document.getElementById('submitBtn');
+const cancelEditBtn = document.getElementById('cancelEditBtn');
 
 const taskListContainer = document.getElementById('taskList');
 const emptyState = document.getElementById('emptyState');
@@ -87,6 +92,25 @@ taskForm.addEventListener('submit', (e) => {
     const title = taskTitleInput.value.trim();
     if (!title) return; // ignore titles that are only spaces
 
+    // Edit mode: update the existing task instead of creating a new one
+    if (editingId) {
+        tasks = tasks.map(task =>
+            task.id === editingId
+                ? {
+                    ...task,
+                    title: title,
+                    description: taskDescInput.value.trim(),
+                    category: taskCategoryInput.value,
+                    priority: taskPriorityInput.value,
+                    dueDate: taskDueDateInput.value
+                  }
+                : task
+        );
+        saveTasksToLocalStorage();
+        exitEditMode();
+        return;
+    }
+
     const newTask = {
         id: Date.now().toString(),
         title: title,
@@ -113,7 +137,43 @@ function toggleTaskStatus(id) {
     renderTasks();
 }
 
+function startEdit(id) {
+    const task = tasks.find(t => t.id === id);
+    if (!task) return;
+
+    editingId = id;
+    taskTitleInput.value = task.title;
+    taskDescInput.value = task.description;
+    taskCategoryInput.value = task.category;
+    taskPriorityInput.value = task.priority;
+    taskDueDateInput.value = task.dueDate;
+
+    formTitle.textContent = 'Edit Task';
+    formIcon.className = 'fa-solid fa-pen-to-square';
+    submitBtn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i>Save Changes';
+    cancelEditBtn.classList.remove('hidden');
+
+    renderTasks(); // highlight the task being edited
+    taskForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    taskTitleInput.focus();
+}
+
+function exitEditMode() {
+    editingId = null;
+    taskForm.reset();
+
+    formTitle.textContent = 'Create Task';
+    formIcon.className = 'fa-solid fa-circle-plus';
+    submitBtn.innerHTML = '<i class="fa-solid fa-plus"></i>Add Task';
+    cancelEditBtn.classList.add('hidden');
+
+    renderTasks();
+}
+
+cancelEditBtn.addEventListener('click', exitEditMode);
+
 function deleteTask(id) {
+    if (id === editingId) exitEditMode(); // don't keep editing a deleted task
     tasks = tasks.filter(task => task.id !== id);
     saveTasksToLocalStorage();
     renderTasks();
@@ -190,7 +250,7 @@ function renderTasks() {
         const priorityClass = `badge-priority-${task.priority.toLowerCase()}`;
 
         return `
-            <div class="task-item ${isCompleted ? 'completed' : ''}">
+            <div class="task-item ${isCompleted ? 'completed' : ''} ${task.id === editingId ? 'editing' : ''}">
                 <button onclick="toggleTaskStatus('${task.id}')"
                         class="task-checkbox ${isCompleted ? 'checked' : ''}"
                         aria-label="Toggle task completion">
@@ -217,9 +277,14 @@ function renderTasks() {
                     ` : ''}
                 </div>
 
-                <button onclick="deleteTask('${task.id}')" class="btn-delete" aria-label="Delete task">
-                    <i class="fa-regular fa-trash-can"></i>
-                </button>
+                <div class="task-actions">
+                    <button onclick="startEdit('${task.id}')" class="btn-edit" aria-label="Edit task">
+                        <i class="fa-regular fa-pen-to-square"></i>
+                    </button>
+                    <button onclick="deleteTask('${task.id}')" class="btn-delete" aria-label="Delete task">
+                        <i class="fa-regular fa-trash-can"></i>
+                    </button>
+                </div>
             </div>
         `;
     }).join('');
