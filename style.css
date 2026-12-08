@@ -273,6 +273,33 @@ textarea.form-control {
     transform: scale(0.98);
 }
 
+.form-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.form-actions .btn-primary {
+    width: auto;
+    flex: 1;
+}
+
+.btn-secondary {
+    padding: 12px 18px;
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+.btn-secondary:hover {
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+}
+
 /* ==========================================================================
    6. Stats Summary Section
    ========================================================================== */
@@ -510,6 +537,18 @@ textarea.form-control {
     gap: 6px;
 }
 
+.task-actions {
+    display: flex;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.task-item.editing {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.btn-edit,
 .btn-delete {
     background: transparent;
     border: none;
@@ -521,9 +560,16 @@ textarea.form-control {
     transition: all var(--transition-speed);
 }
 
+.task-item:hover .btn-edit,
+.btn-edit:focus,
 .task-item:hover .btn-delete,
 .btn-delete:focus {
     opacity: 1;
+}
+
+.btn-edit:hover {
+    color: var(--primary-color);
+    background-color: var(--primary-light);
 }
 
 .btn-delete:hover {
